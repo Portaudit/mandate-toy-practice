@@ -59,6 +59,10 @@ The v0.1 notebook gained one line after it ran, uninstalling an old `torchao` pr
 
 The trained adapters are not included, to keep the repository small.
 
+## Licence
+
+This project's own code is licensed under Apache-2.0 (see LICENSE and NOTICE). Third-party libraries and the model used by the notebooks keep their own licences.
+
 ## Next
 
 I'll try to report errors by order type so breach and general over-approval can be told apart, and then build the multi-step version for Halo.

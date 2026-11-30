@@ -1,0 +1,9 @@
+mandate-toy-practice
+Copyright 2026 Ishvir Jackpersad
+
+This product includes software developed by Ishvir Jackpersad.
+
+The notebooks install or download third-party software at run time
+(PyTorch, Hugging Face Transformers and PEFT) and the
+Qwen2.5-0.5B-Instruct model. None of these are included in this
+repository, and each keeps its own licence.
