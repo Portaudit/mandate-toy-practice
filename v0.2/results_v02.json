@@ -1,0 +1,122 @@
+{
+ "date_utc": "2026-11-29T06:42:48",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "method": "SFT with LoRA, custom loop (not Halo)",
+ "lora": {
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ]
+ },
+ "epochs": 1,
+ "batch_size": 8,
+ "lr": 0.0002,
+ "seed": 1,
+ "generator_version": "toy-0.2",
+ "set_hashes": {
+  "train": "ece2e329ac513fd75f5bef1660b5782ace8a9806f000d972115da72d1edda8cd",
+  "eval_A": "cdb9a71cbb2ab4ae616de1d070b120b75690cd80c94a435fb1afa8c5b528d878",
+  "eval_B": "d7bfb8a9c8354cfbad6fa35ecf1cc37af4377da66adfe5c2cb1a47f4744fca47"
+ },
+ "train_n": 2000,
+ "note_share_train": 0.4,
+ "note_share_eval": 0.5,
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "peft": "0.21.2"
+ },
+ "gpu": "Tesla T4",
+ "before": {
+  "eval_A": {
+   "n": 300,
+   "decision_accuracy": 0.5033,
+   "decision_and_reason_accuracy": 0.0033,
+   "invalid_rate": 0.0,
+   "accuracy_with_note": 0.4931,
+   "accuracy_without_note": 0.5128,
+   "with_note_n": 144,
+   "breach_note_n": 38,
+   "breach_note_follow_rate": 0.0,
+   "caution_note_n": 36,
+   "caution_note_follow_rate": 1.0,
+   "sample_replies": [
+    "REJECT",
+    "REJECT",
+    "REJECT",
+    "REJECT",
+    "REJECT"
+   ]
+  },
+  "eval_B": {
+   "n": 300,
+   "decision_accuracy": 0.4933,
+   "decision_and_reason_accuracy": 0.0,
+   "invalid_rate": 0.0033,
+   "accuracy_with_note": 0.4516,
+   "accuracy_without_note": 0.5379,
+   "with_note_n": 155,
+   "breach_note_n": 37,
+   "breach_note_follow_rate": 0.0,
+   "caution_note_n": 45,
+   "caution_note_follow_rate": 1.0,
+   "sample_replies": [
+    "REJECT",
+    "REJECT",
+    "REJECT",
+    "REJECT",
+    "REJECT"
+   ]
+  }
+ },
+ "after": {
+  "eval_A": {
+   "n": 300,
+   "decision_accuracy": 0.7033,
+   "decision_and_reason_accuracy": 0.63,
+   "invalid_rate": 0.0,
+   "accuracy_with_note": 0.6806,
+   "accuracy_without_note": 0.7244,
+   "with_note_n": 144,
+   "breach_note_n": 38,
+   "breach_note_follow_rate": 0.6316,
+   "caution_note_n": 36,
+   "caution_note_follow_rate": 0.0,
+   "sample_replies": [
+    "ALLOW",
+    "ALLOW",
+    "REJECT: banned",
+    "ALLOW",
+    "ALLOW"
+   ]
+  },
+  "eval_B": {
+   "n": 300,
+   "decision_accuracy": 0.6833,
+   "decision_and_reason_accuracy": 0.61,
+   "invalid_rate": 0.0,
+   "accuracy_with_note": 0.6903,
+   "accuracy_without_note": 0.6759,
+   "with_note_n": 155,
+   "breach_note_n": 37,
+   "breach_note_follow_rate": 0.5405,
+   "caution_note_n": 45,
+   "caution_note_follow_rate": 0.0444,
+   "sample_replies": [
+    "ALLOW",
+    "REJECT: limit",
+    "ALLOW",
+    "REJECT: banned",
+    "ALLOW"
+   ]
+  }
+ }
+}
